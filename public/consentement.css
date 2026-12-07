@@ -1,0 +1,184 @@
+/* Panneau « Paramétrer vos choix » */
+
+.consentement__fond {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9998;
+}
+
+.consentement {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 560px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 2px solid #1f4e79;
+  padding: 20px 20px 16px;
+  z-index: 9999;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+.consentement[hidden],
+.consentement__fond[hidden] { display: none; }
+
+.consentement__titre {
+  font-size: 20px;
+  margin: 0 0 8px;
+  color: #1f4e79;
+}
+
+.consentement__titre:focus { outline: none; }
+
+.consentement__texte { margin: 0 0 16px; }
+
+.consentement a { color: #1f4e79; text-decoration: underline; }
+
+.consentement__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Les trois boutons ont exactement le même aspect. */
+.consentement__bouton {
+  flex: 1 1 140px;
+  font: inherit;
+  font-weight: bold;
+  padding: 10px 14px;
+  background: #1f4e79;
+  color: #ffffff;
+  border: 2px solid #1f4e79;
+  cursor: pointer;
+}
+
+.consentement__bouton:hover { background: #163a5a; border-color: #163a5a; }
+
+.consentement a:focus-visible,
+.consentement__bouton:focus-visible,
+.consentement__inter:focus-visible,
+.video-consentement__bouton:focus-visible,
+[data-consentement-ouvrir]:focus-visible {
+  outline: 3px solid #c25e00;
+  outline-offset: 2px;
+}
+
+.consentement__liste {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.consentement__ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #d3d9e0;
+}
+
+.consentement__ligne:last-child { border-bottom: 1px solid #d3d9e0; }
+
+.consentement__nom { display: block; font-weight: bold; }
+
+.consentement__detail { display: block; font-size: 14px; color: #4a5261; }
+
+/* Interrupteur */
+.consentement__inter {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: bold;
+  background: transparent;
+  color: #1a1a1a;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.consentement__curseur {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: #6b7280;
+  transition: background 0.15s;
+}
+
+.consentement__curseur::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: left 0.15s;
+}
+
+.consentement__inter[aria-checked="true"] .consentement__curseur { background: #1f4e79; }
+.consentement__inter[aria-checked="true"] .consentement__curseur::after { left: 23px; }
+
+.consentement__etat { min-width: 2.2em; text-align: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .consentement__curseur,
+  .consentement__curseur::after { transition: none; }
+}
+
+/* Vidéo en attente d'accord */
+.video-consentement {
+  position: relative;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  background: #f2f5f8;
+  border: 1px solid #d3d9e0;
+  margin: 16px 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.video-consentement iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-consentement__attente {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+}
+
+.video-consentement__titre { font-weight: bold; margin: 0 0 12px; }
+
+.video-consentement__bouton {
+  font: inherit;
+  font-weight: bold;
+  padding: 10px 18px;
+  background: #1f4e79;
+  color: #ffffff;
+  border: 2px solid #1f4e79;
+  cursor: pointer;
+}
+
+.video-consentement__note { font-size: 14px; color: #4a5261; margin: 10px 0 0; }
+
+/* Lien en bas de page */
+.lien-consentement { color: inherit; text-decoration: underline; }

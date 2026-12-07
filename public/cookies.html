@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies et traceurs</title>
+<link rel="stylesheet" href="consentement.css">
+<script src="consentement.js" defer></script>
+<style>
+  :root {
+    --texte: #1a1a1a;
+    --gris: #5b6472;
+    --accent: #1f4e79;
+    --fond-ligne: #f2f5f8;
+    --bordure: #d3d9e0;
+    --fond: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; color: var(--accent); }
+  h2 { font-size: 21px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); }
+  p, li { max-width: 72ch; }
+  .sous-titre { color: var(--gris); margin: 0 0 28px; }
+  .tableau { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--bordure); }
+  th { background: var(--accent); color: #fff; font-weight: bold; }
+  tbody tr:nth-child(even) { background: var(--fond-ligne); }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--bordure); color: var(--gris); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Cookies et traceurs</h1>
+<p class="sous-titre">Ce que ce site enregistre dans votre navigateur, et comment changer d'avis. Mise à jour du 3 décembre 2026.</p>
+
+<h2>En bref</h2>
+<p>Le site n'utilise aujourd'hui ni outil de statistiques, ni vidéo intégrée, ni police téléchargée chez un tiers. La seule chose enregistrée dans votre navigateur est votre choix sur ce panneau.</p>
+<p>Si un service extérieur est ajouté plus tard, il restera éteint tant que vous ne l'aurez pas accepté.</p>
+
+<h2>La liste</h2>
+<div class="tableau">
+<table>
+  <thead>
+    <tr><th>Nom</th><th>Déposé par</th><th>À quoi il sert</th><th>Durée</th><th>Accord demandé ?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>consentement (localStorage)</td><td>Ce site</td><td>Retenir vos choix pour ne pas vous les redemander à chaque page</td><td>6 mois</td><td>Non, il est nécessaire au fonctionnement du panneau</td></tr>
+    <tr><td>Statistiques</td><td>Aucun outil installé</td><td>Mesurer la fréquentation du site</td><td>Sans objet</td><td>Oui, avant toute activation</td></tr>
+    <tr><td>Vidéos YouTube</td><td>Aucune vidéo sur le site à ce jour</td><td>Lire une vidéo sans quitter la page. YouTube dépose alors ses propres traceurs</td><td>Fixée par YouTube</td><td>Oui, la vidéo ne se charge qu'après votre accord</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Changer d'avis</h2>
+<p>Le lien « Paramétrer vos choix », en bas de chaque page, rouvre le panneau avec vos réglages actuels. Vous pouvez aussi effacer les données du site dans les réglages de votre navigateur : le panneau vous sera alors proposé de nouveau.</p>
+<p>Vos choix sont redemandés au bout de 6 mois, ou plus tôt si cette liste change.</p>
+<p><a href="#" class="lien-consentement" data-consentement-ouvrir>Paramétrer vos choix maintenant</a></p>
+
+<footer><a href="outils.html">Retour à l'inventaire</a> · <a href="cookies.html">Cookies et traceurs</a> · <a href="cookies.html" class="lien-consentement" data-consentement-ouvrir>Paramétrer vos choix</a></footer>
+
+</main>
+</body>
+</html>
